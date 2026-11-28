@@ -3,269 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korl: a gaming optimizer that never breaks your PC</title>
-<meta name="description" content="Korl is a free Windows app that makes games run smoother, cleans up your PC and checks files and links, and puts every change back when you stop playing.">
+<title>Korl: smoother games, nothing broken</title>
+<meta name="description" content="Korl is a free Windows app that makes games run smoother, frees up space and checks files and links, and puts every change back when you stop playing.">
 <link rel="icon" href="logo.png">
-<meta property="og:title" content="Korl: a gaming optimizer that never breaks your PC">
-<meta property="og:description" content="Free for Windows 10 and 11. Every change is recorded, verified and undone when you stop playing.">
-<meta property="og:image" content="logo.png">
+<meta property="og:title" content="Korl: smoother games, nothing broken">
+<meta property="og:description" content="Free for Windows 10 and 11. Every change is recorded, checked and undone when you stop playing.">
+<meta property="og:image" content="https://miltokusa.github.io/korl/shots/assistant.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #050408; --plum: #1C1230; --plum-2: #26193F; --violet: #8B5CF6; --lilac: #CDBEFF; --paper: #EFEBF7;
-    --muted: #A79CBF; --restore: #3DD68C; --warn: #F2A93B;
+    --ink: #050408; --plum: #150E24; --line: #261B3B; --violet: #8B5CF6; --violet-2: #7445E8; --lilac: #CDBEFF;
+    --paper: #F1EDF9; --soft: #CFC6E2; --muted: #9D92B6; --restore: #3DD68C;
     --display: "Unbounded", system-ui, sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--ink); color: var(--paper); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
   a { color: var(--lilac); }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
-  h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); max-width: 20ch; }
-  h3 { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; }
-  p { margin: 0; max-width: 64ch; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-spacing: -0.015em; }
+  h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 700; }
+  h3 { font-size: 1.3rem; font-weight: 500; letter-spacing: 0; }
+  p { margin: 0; }
 
-  /* header */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 12px; color: var(--paper); text-decoration: none; font: 800 1.35rem var(--display); }
-  .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  .top nav { display: flex; gap: 26px; }
-  .top nav a { color: var(--muted); text-decoration: none; font-weight: 700; }
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(5, 4, 8, .82); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 11px; color: var(--paper); text-decoration: none; font: 800 1.3rem var(--display); }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .top nav { display: flex; align-items: center; gap: 28px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .98rem; }
   .top nav a:hover { color: var(--paper); }
+  .top nav a.small-btn { color: #fff; background: var(--violet); padding: 9px 16px; border-radius: 10px; }
+  .top nav a.small-btn:hover { background: var(--violet-2); }
 
-  /* buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 14px; background: var(--violet); color: #fff;
-         font: 700 1.05rem var(--body); text-decoration: none; border: 0; cursor: pointer; }
-  .btn:hover { background: #7C4DEB; }
+  .btn { display: inline-flex; align-items: center; gap: 11px; padding: 17px 28px; border-radius: 14px; background: var(--violet); color: #fff; font: 700 1.08rem var(--body); text-decoration: none; }
+  .btn:hover { background: var(--violet-2); }
   .btn svg { width: 20px; height: 20px; }
-  .quiet { color: var(--muted); font-size: .95rem; }
+  .ghost { color: var(--paper); font-weight: 700; text-decoration: none; padding: 17px 8px; }
+  .ghost:hover { color: var(--lilac); }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 56px 0 96px; }
-  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); font-weight: 800; max-width: 11ch; }
-  .hero .lede { margin: 26px 0 34px; font-size: 1.25rem; color: #D9D1EC; max-width: 34ch; }
-  .hero .quiet { margin-top: 14px; }
+  .hero { text-align: center; padding: 88px 0 0; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 800; max-width: 13ch; margin: 0 auto; }
+  .hero .lede { margin: 26px auto 36px; font-size: 1.28rem; color: var(--soft); max-width: 40ch; }
+  .hero .ctas { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .hero .fine { margin-top: 16px; color: var(--muted); font-size: .95rem; }
+  .shot-hero { position: relative; margin: 72px auto 0; max-width: 1080px; }
+  .shot-hero::before { content: ""; position: absolute; inset: 8% 6% -4%; background: radial-gradient(closest-side, rgba(139, 92, 246, .55), transparent); filter: blur(40px); z-index: -1; }
+  .shot { border-radius: 16px; border: 1px solid #33264F; box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .9); overflow: hidden; background: #0B0911; }
+  .shot-hero figcaption { margin-top: 18px; color: var(--muted); font-size: .95rem; }
 
-  /* the journal: Korl's change log, played once */
-  .journal { background: linear-gradient(180deg, var(--plum), #120B1F); border: 1px solid #3A2A5A; border-radius: 22px; padding: 22px 22px 18px;
-             box-shadow: 0 30px 80px -30px rgba(139, 92, 246, .45); }
-  .journal header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #33254F; }
-  .journal header strong { font-family: var(--display); font-weight: 500; font-size: .95rem; }
-  .journal header span { color: var(--muted); font-size: .9rem; }
-  .journal ol { list-style: none; margin: 0; padding: 0; }
-  .journal li { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: start; padding: 13px 2px; border-bottom: 1px solid #2A1E42; }
-  .journal li:last-child { border-bottom: 0; }
-  .journal .what { font-weight: 700; }
-  .journal .why { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
-  .journal time { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 7px; background: var(--violet); box-shadow: 0 0 0 4px rgba(139, 92, 246, .18); }
-  .dot.game { background: var(--warn); box-shadow: 0 0 0 4px rgba(242, 169, 59, .18); }
-  .dot.ok { background: var(--restore); box-shadow: 0 0 0 4px rgba(61, 214, 140, .18); }
-  .state { font-size: .85rem; font-weight: 700; }
-  .state.applied { color: var(--lilac); }
-  .state.restored { color: var(--restore); }
-  .journal footer { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(61, 214, 140, .1); color: var(--restore); font-weight: 700; font-size: .95rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .journal li, .journal footer { opacity: 0; transform: translateY(6px); animation: in .45s ease-out forwards; }
-    .journal li:nth-child(1) { animation-delay: .4s; } .journal li:nth-child(2) { animation-delay: 1.3s; } .journal li:nth-child(3) { animation-delay: 2.1s; }
-    .journal li:nth-child(4) { animation-delay: 3.5s; } .journal li:nth-child(5) { animation-delay: 4.3s; } .journal li:nth-child(6) { animation-delay: 5s; }
-    .journal footer { animation-delay: 5.8s; }
-    @keyframes in { to { opacity: 1; transform: none; } }
-  }
+  section { padding: 120px 0; }
 
-  section { padding: 96px 0; }
-  .rule { background: var(--plum); }
-  .rule blockquote { margin: 0 0 56px; font: 700 clamp(1.7rem, 3.8vw, 2.9rem)/1.18 var(--display); max-width: 24ch; }
-  .rule blockquote cite { display: block; margin-top: 18px; font: 400 1rem var(--body); color: var(--muted); font-style: normal; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
-  .steps li { counter-increment: s; border-top: 2px solid var(--violet); padding-top: 18px; }
-  .steps li:last-child { border-top-color: var(--restore); }
-  .steps li::before { content: counter(s); font: 700 1.6rem var(--display); color: var(--lilac); display: block; margin-bottom: 10px; }
-  .steps li:last-child::before { color: var(--restore); }
-  .steps p { color: #D3CAE6; margin-top: 8px; font-size: 1rem; }
+  /* tour */
+  .tour-head { max-width: 640px; margin-bottom: 72px; }
+  .tour-head p { margin-top: 16px; color: var(--soft); font-size: 1.15rem; }
+  .row { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; margin-bottom: 104px; }
+  .row:last-child { margin-bottom: 0; }
+  .row.flip { grid-template-columns: 7fr 5fr; }
+  .row.flip .copy { order: 2; }
+  .row .copy p { margin-top: 16px; color: var(--soft); max-width: 42ch; }
+  .row .copy ul { margin: 20px 0 0; padding: 0; list-style: none; color: var(--soft); }
+  .row .copy li { padding: 7px 0 7px 26px; position: relative; }
+  .row .copy li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--violet); }
+  .row a.shot { display: block; transition: transform .25s ease; }
+  .row a.shot:hover { transform: translateY(-3px); }
 
-  .features .intro { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 48px; }
-  .features .intro p { color: var(--muted); max-width: 40ch; }
-  .flist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; margin: 0; }
-  .flist div { padding: 26px 0; border-top: 1px solid #241A36; }
-  .flist dt { font: 500 1.15rem var(--display); margin-bottom: 8px; }
-  .flist dd { margin: 0; color: #CFC6E2; max-width: 50ch; }
-  .flist .ai dt { color: var(--lilac); }
+  /* proof */
+  .proof { background: var(--plum); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .proof .head { max-width: 680px; margin-bottom: 56px; }
+  .proof .head p { margin-top: 16px; color: var(--soft); font-size: 1.15rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .fact { background: #120C1F; padding: 30px 28px 32px; }
+  .fact h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+  .fact h3 svg { width: 20px; height: 20px; flex: none; color: var(--restore); }
+  .fact p { margin-top: 12px; color: var(--soft); font-size: .98rem; }
+  .fact.wide { grid-column: span 3; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+  .hash { margin-top: 14px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .86rem; color: var(--lilac); word-break: break-all; background: #0A0712; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .hash span { color: var(--muted); display: block; font-family: var(--body); font-size: .85rem; margin-bottom: 4px; }
+  .hash + .hash { margin-top: 10px; }
+  .fact.honest h3 svg { color: #F2A93B; }
 
-  .never { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
-  .never ul { margin: 0; padding: 0; list-style: none; }
-  .never li { padding: 14px 0 14px 34px; border-bottom: 1px solid #241A36; position: relative; }
-  .never li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 14px; height: 2px; background: var(--muted); }
-  .never .side p { color: var(--muted); margin-top: 20px; }
+  .never { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+  .never p.sub { margin-top: 16px; color: var(--soft); max-width: 36ch; }
+  .never ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+  .never li { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--soft); }
+  .never li strong { color: var(--paper); display: block; }
 
-  .download { background: radial-gradient(120% 140% at 0% 0%, #2B1B4A 0%, var(--plum) 45%, #0E0818 100%); border-radius: 28px; padding: 64px; margin: 0 28px; }
-  .download .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; max-width: 1064px; margin: 0 auto; }
-  .download h2 { margin-bottom: 18px; }
-  .download .btn { margin-top: 28px; }
-  .download .alt { margin-top: 16px; }
-  .install { list-style: none; margin: 0; padding: 0; counter-reset: i; }
-  .install li { counter-increment: i; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 12px 0; }
-  .install li::before { content: counter(i); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--violet); font: 700 .95rem var(--display); }
-  .install p { color: #D9D1EC; }
-  .req { margin-top: 26px; padding-top: 20px; border-top: 1px solid #3A2A5A; color: var(--muted); font-size: .95rem; }
-  .req p + p { margin-top: 8px; }
+  .cta { text-align: center; padding: 120px 0; background: radial-gradient(60% 80% at 50% 0%, #2A1A4A 0%, var(--ink) 70%); }
+  .cta h2 { font-size: clamp(2rem, 5vw, 3.6rem); max-width: 16ch; margin: 0 auto; }
+  .cta p { margin: 20px auto 34px; color: var(--soft); max-width: 46ch; }
+  .steps { display: flex; justify-content: center; gap: 36px; margin-top: 48px; flex-wrap: wrap; list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; color: var(--soft); max-width: 260px; text-align: left; }
+  .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #24183C; color: var(--lilac); font: 700 .9rem var(--display); }
+  .cta .fine { margin-top: 36px; color: var(--muted); font-size: .95rem; }
 
   .faq { max-width: 820px; }
-  .faq h2 { margin-bottom: 32px; }
-  details { border-bottom: 1px solid #241A36; }
+  .faq h2 { margin-bottom: 28px; }
+  details { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-weight: 700; font-size: 1.1rem; position: relative; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 10px; height: 10px; border-right: 2px solid var(--lilac); border-bottom: 2px solid var(--lilac); transform: rotate(45deg); transition: transform .2s; }
+  summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 9px; height: 9px; border-right: 2px solid var(--lilac); border-bottom: 2px solid var(--lilac); transform: rotate(45deg); transition: transform .2s; }
   details[open] summary::after { transform: rotate(-135deg); top: 34px; }
-  details p { padding: 0 0 22px; color: #CFC6E2; }
+  details p { padding: 0 0 22px; color: var(--soft); max-width: 68ch; }
 
-  footer.site { padding: 48px 0 64px; color: var(--muted); font-size: .95rem; }
-  footer.site .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  footer.site a { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); margin-left: 22px; }
 
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .row a.shot { transition: none; } }
   @media (max-width: 900px) {
-    .hero, .never, .download .grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .flist { grid-template-columns: 1fr; }
-    .features .intro { display: block; } .features .intro p { margin-top: 16px; }
-    .download { padding: 40px 24px; margin: 0 12px; }
-    .top nav { display: none; }
-    section { padding: 72px 0; }
+    .row, .row.flip, .never, .fact.wide { grid-template-columns: 1fr; gap: 28px; }
+    .row.flip .copy { order: 0; }
+    .facts { grid-template-columns: 1fr; } .fact.wide { grid-column: auto; }
+    .never ul { columns: 1; }
+    section { padding: 80px 0; } .row { margin-bottom: 72px; }
+    .top nav a:not(.small-btn) { display: none; }
+    .hero { padding-top: 56px; }
   }
-  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .wrap { padding: 0 20px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+
+<header class="top">
+  <div class="wrap">
     <a class="brand" href="#"><img src="logo.png" alt="">Korl</a>
-    <nav aria-label="Main"><a href="#features">Features</a><a href="#safety">Safety</a><a href="#faq">Questions</a><a href="#download">Download</a></nav>
-  </header>
-
-  <main>
-  <div class="hero">
-    <div>
-      <h1>Smoother games. Nothing broken.</h1>
-      <p class="lede">Korl tunes Windows while you play and puts every setting back when you stop. Free, for Windows 10 and 11.</p>
-      <a class="btn" href="https://github.com/Miltokusa/korl/releases/latest/download/Korl-setup.zip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-        Download Korl
-      </a>
-      <p class="quiet">Free, no account, no ads. Updates itself.</p>
-    </div>
-
-    <figure class="journal" aria-label="Example of Korl's change journal during one game session">
-      <header><strong>Change journal</strong><span>Tonight, 20:14</span></header>
-      <ol>
-        <li><i class="dot game"></i><span class="what">Rocket League started<span class="why">Gaming Mode on</span></span><time>20:14</time></li>
-        <li><i class="dot"></i><span class="what">High performance power plan<span class="why">Your plan saved first: Balanced</span></span><span class="state applied">Applied, verified</span></li>
-        <li><i class="dot"></i><span class="what">Discord, Chrome at lower priority<span class="why">Apps you picked, only during games</span></span><span class="state applied">Applied, verified</span></li>
-        <li><i class="dot game"></i><span class="what">Rocket League closed<span class="why">Played 1 h 42 min</span></span><time>21:56</time></li>
-        <li><i class="dot ok"></i><span class="what">Power plan<span class="why">Back to Balanced</span></span><span class="state restored">Restored</span></li>
-        <li><i class="dot ok"></i><span class="what">Discord, Chrome<span class="why">Normal priority again</span></span><span class="state restored">Restored</span></li>
-      </ol>
-      <footer>Your PC is exactly as it was before you played.</footer>
-    </figure>
+    <nav aria-label="Main">
+      <a href="#tour">Features</a><a href="#proof">Is it safe?</a><a href="#faq">Questions</a>
+      <a class="small-btn" href="https://github.com/Miltokusa/korl/releases/latest/download/Korl-setup.zip">Download</a>
+    </nav>
   </div>
-  </main>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Smoother games. Nothing broken.</h1>
+  <p class="lede">Korl tunes Windows while you play, cleans up what slows you down, and puts every setting back when you stop.</p>
+  <div class="ctas">
+    <a class="btn" href="https://github.com/Miltokusa/korl/releases/latest/download/Korl-setup.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      Download for Windows
+    </a>
+    <a class="ghost" href="#proof">How we prove it's safe</a>
+  </div>
+  <p class="fine">Free. No account, no ads. Windows 10 and 11. 430 KB.</p>
+
+  <figure class="shot-hero">
+    <img class="shot" src="shots/assistant.jpg" width="1600" height="1032" alt="Korl's AI Assistant explains why games stutter and asks permission before turning off a startup app, with Allow and Don't allow buttons.">
+    <figcaption>The AI Assistant finds the problem, then waits for your OK. Nothing changes until you click Allow.</figcaption>
+  </figure>
 </div>
 
-<section class="rule" id="safety">
+<section id="tour">
   <div class="wrap">
-    <blockquote>Korl never damages your computer in pursuit of performance.<cite>The rule every feature has to pass. If a change's safety is uncertain, Korl skips it.</cite></blockquote>
-    <ol class="steps">
-      <li><h3>Write it down</h3><p>Before touching a setting, Korl saves what it was to a recovery journal on your PC.</p></li>
-      <li><h3>Change it</h3><p>Only settings your hardware supports and that Windows documents. No mystery registry packs.</p></li>
-      <li><h3>Check it</h3><p>Korl reads the setting back. If it didn't take, the change is rolled back on the spot.</p></li>
-      <li><h3>Put it back</h3><p>When your last game closes, or after a crash or power cut, everything returns to how you had it.</p></li>
-    </ol>
+    <div class="tour-head">
+      <h2>Everything your gaming PC needs</h2>
+      <p>Real screens from Korl 2.2. Every tool tells you what it found and why, and every change can be undone.</p>
+    </div>
+
+    <div class="row">
+      <div class="copy">
+        <h3>See what's going on</h3>
+        <p>Live CPU, GPU, memory and drive use, GPU temperature, and a plain-English health check that tells you when something needs attention.</p>
+      </div>
+      <a class="shot" href="shots/dashboard.jpg"><img src="shots/dashboard.jpg" width="1600" height="1032" alt="Korl dashboard with live CPU, GPU, memory and storage meters, temperature, active game and app health." loading="lazy"></a>
+    </div>
+
+    <div class="row flip">
+      <div class="copy">
+        <h3>Gaming Mode turns on by itself</h3>
+        <p>Korl spots your Steam, Epic, Xbox, EA, Ubisoft, GOG, Battle.net and Roblox games when their window opens, applies only what your PC supports, and restores everything when you close the game.</p>
+        <ul><li>High performance power plan while you play</li><li>Background apps you pick get lower priority</li><li>Shows the risk level and why for each change</li></ul>
+      </div>
+      <a class="shot" href="shots/gaming-mode.jpg"><img src="shots/gaming-mode.jpg" width="1600" height="1032" alt="Gaming Mode page listing each change with its risk level, what it does, why, and whether it applies in the current mode." loading="lazy"></a>
+    </div>
+
+    <div class="row">
+      <div class="copy">
+        <h3>One click to optimize</h3>
+        <p>Optimize my PC shows the full list before anything happens: Game Mode, Game Bar recording off, startup apps you don't need, temp files and caches. You choose; each change has an undo.</p>
+        <ul><li>Safe, Balanced and Advanced modes</li><li>Storage scanner, folder sizes, duplicate finder</li><li>Network optimizer for Wi-Fi and cable</li></ul>
+      </div>
+      <a class="shot" href="shots/optimize.jpg"><img src="shots/optimize.jpg" width="1600" height="1032" alt="PC Optimization page with the Optimize my PC button, the three optimization modes and recommendations for this PC." loading="lazy"></a>
+    </div>
+
+    <div class="row flip">
+      <div class="copy">
+        <h3>Check files and links first</h3>
+        <p>Drop in a download to scan it with Microsoft Defender and check who signed it. Paste a link from Discord and Korl spots fake look-alikes like paypa1-login.xyz without opening it.</p>
+      </div>
+      <a class="shot" href="shots/security.jpg"><img src="shots/security.jpg" width="1600" height="1032" alt="Security page with a file scanner, link checker and always-on download scanning." loading="lazy"></a>
+    </div>
+
+    <div class="row">
+      <div class="copy">
+        <h3>Undo anything, any time</h3>
+        <p>Recovery Center undoes every change Korl made in one click, restores earlier settings or versions, and can create a Windows restore point.</p>
+      </div>
+      <a class="shot" href="shots/recovery.jpg"><img src="shots/recovery.jpg" width="1600" height="1032" alt="Recovery Center with Undo all changes, settings backup and restore, previous versions and Windows restore point." loading="lazy"></a>
+    </div>
   </div>
 </section>
 
-<section class="features" id="features">
+<section class="proof" id="proof">
   <div class="wrap">
-    <div class="intro">
-      <h2>Everything a gaming PC needs, in one app</h2>
-      <p>Each tool says what it found and why it matters, and every change has an undo.</p>
+    <div class="head">
+      <h2>Don't take our word for it</h2>
+      <p>Optimizer apps have a bad reputation, so here's what you can check yourself before you run Korl.</p>
     </div>
-    <dl class="flist">
-      <div><dt>Gaming Mode</dt><dd>Detects your Steam, Epic, Xbox, EA, Ubisoft, GOG, Battle.net and Roblox games, switches to the High performance power plan while you play, and restores it after.</dd></div>
-      <div><dt>PC Doctor</dt><dd>Watches your PC for 15 seconds and gives a health score with evidence for every problem: what's hogging the CPU, a drive running out of space, crashes in the Windows logs.</dd></div>
-      <div class="ai"><dt>AI Assistant</dt><dd>Ask "why does my game stutter?" and it checks your PC and fixes things. It can only use Korl's own safe actions, and every change waits for you to click Allow. Optional, with your own Anthropic key.</dd></div>
-      <div><dt>Network optimizer</dt><dd>Tells you whether lag comes from your Wi-Fi, your cable or your provider, checks signal and band, and switches to a faster DNS only if it measured faster.</dd></div>
-      <div><dt>Process Manager</dt><dd>A safer Task Manager: spot frozen apps, close or end them, and see what each one is. Windows, antivirus and anti-cheat are protected so you can't end them by accident.</dd></div>
-      <div><dt>Free up space</dt><dd>Finds caches and temp files that are safe to delete, big old installers, folder sizes and duplicate files. Your own files only ever go to the Recycle Bin.</dd></div>
-      <div><dt>File and link checker</dt><dd>Scans downloads with your antivirus before you open them and spots fake links like paypa1-login.xyz. Right-click any file and choose Scan with Korl.</dd></div>
-      <div><dt>Startup and benchmarks</dt><dd>Shows which startup apps are safe to turn off, plus a quick CPU, memory and drive benchmark to compare before and after.</dd></div>
-    </dl>
+    <div class="facts">
+      <div class="fact wide">
+        <div>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Scanned by Microsoft Defender: no threats</h3>
+          <p>The exact files on the download page, Korl 2.2.1, scanned on 27 November 2026 with Defender definitions 1.463.504.0. To check that your download is the same file, run <code>Get-FileHash Korl.exe</code> in PowerShell and compare, or look it up on <a href="https://www.virustotal.com/gui/file/573f2222dcf6845a5599217cf23e47dac24d3e14fbf7c9aae69565014f926c33">VirusTotal</a>.</p>
+        </div>
+        <div>
+          <div class="hash"><span>Korl.exe, SHA-256</span>573f2222dcf6845a5599217cf23e47dac24d3e14fbf7c9aae69565014f926c33</div>
+          <div class="hash"><span>Korl-2.2.1-setup.zip, SHA-256</span>d3bc8de109ceb7810dbc4e2619d77e3141b95df7b074d1bcff2de744876c5924</div>
+        </div>
+      </div>
+      <div class="fact">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>No admin rights</h3>
+        <p>Korl installs and runs as you, not as administrator. Windows asks you first for the few actions that need more, like cleaning its temp folder.</p>
+      </div>
+      <div class="fact">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Every change has an undo</h3>
+        <p>Korl writes down the old value before it changes anything, checks the change worked, and puts it back after your game, a crash or an uninstall.</p>
+      </div>
+      <div class="fact">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Signed updates only</h3>
+        <p>Updates come from this project's GitHub releases and must carry Korl's digital signature. A tampered or fake update is refused.</p>
+      </div>
+      <div class="fact">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>157 automated tests</h3>
+        <p>Every release passes them, including "nothing changes without your click", "Windows and anti-cheat processes can't be ended" and "a crash restores your settings".</p>
+      </div>
+      <div class="fact">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Your data stays on your PC</h3>
+        <p>No telemetry, ads or tracking. Korl only connects to check for updates, unless you turn on Google sync or the AI Assistant yourself.</p>
+      </div>
+      <div class="fact honest">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>One honest caveat</h3>
+        <p>Korl isn't code-signed yet (that certificate costs money), so Windows may show "unrecognized app" the first time. Click More info, then Run anyway, after checking the fingerprint above.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap never">
-    <div class="side">
+    <div>
       <h2>What Korl will never do</h2>
-      <p>Most "FPS booster" apps get their numbers by switching off things you need. Korl doesn't.</p>
+      <p class="sub">Most "FPS booster" apps get their numbers by switching off things you need. Korl's rule: if a change might harm your PC, it doesn't happen.</p>
     </div>
     <ul>
-      <li>Turn off your antivirus, firewall or Windows Update</li>
-      <li>Touch game files, game memory or anti-cheat, so it can't get you banned</li>
-      <li>Change your BIOS, drivers, clock speeds or voltages</li>
-      <li>Delete your documents, photos, game installs or saves</li>
-      <li>Close an app unless you ask it to</li>
-      <li>Send your data anywhere unless you turn on a feature that needs it</li>
-      <li>Claim an FPS gain it hasn't measured</li>
+      <li><strong>Turn off your protection</strong>No disabling antivirus, the firewall or Windows Update.</li>
+      <li><strong>Touch your games</strong>No game files, game memory or anti-cheat, so it can't get you banned.</li>
+      <li><strong>Mess with hardware</strong>No BIOS, driver, clock speed or voltage changes.</li>
+      <li><strong>Delete your stuff</strong>No documents, photos, game installs or saves. Your files only go to the Recycle Bin.</li>
+      <li><strong>Close apps on its own</strong>Only when you click Close or End task.</li>
+      <li><strong>Make up numbers</strong>It never claims an FPS gain it hasn't measured.</li>
     </ul>
   </div>
 </section>
 
-<section id="download" aria-labelledby="dl-title">
-  <div class="download">
-    <div class="grid">
-      <div>
-        <h2 id="dl-title">Get Korl</h2>
-        <p>Version 2.2 for Windows 10 (1903 or newer) and Windows 11, 64-bit. No admin rights needed to install.</p>
-        <a class="btn" href="https://github.com/Miltokusa/korl/releases/latest/download/Korl-setup.zip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-          Download Korl-setup.zip
-        </a>
-        <p class="quiet alt">Prefer no install? Get the portable zip from the <a href="https://github.com/Miltokusa/korl/releases/latest">release page</a>, which also lists SHA-256 checksums.</p>
-      </div>
-      <div>
-        <ol class="install">
-          <li><p>Unzip the download.</p></li>
-          <li><p>Double-click Korl.exe. If Windows says "unrecognized app", click More info, then Run anyway. Korl isn't code-signed yet.</p></li>
-          <li><p>Click Install. Korl updates itself from then on.</p></li>
-        </ol>
-        <div class="req">
-          <p>Needs .NET Framework 4.8, which Windows 10 and 11 already include.</p>
-          <p>Uninstall any time from Windows Settings, Apps. Korl puts back what it changed.</p>
-        </div>
-      </div>
-    </div>
+<section class="cta" id="download">
+  <div class="wrap">
+    <h2>Give your PC a check-up tonight</h2>
+    <p>Free for Windows 10 (version 1903 or newer) and Windows 11, 64-bit. Takes a minute to install, and updates itself after that.</p>
+    <a class="btn" href="https://github.com/Miltokusa/korl/releases/latest/download/Korl-setup.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+      Download Korl
+    </a>
+    <ol class="steps">
+      <li>Unzip the download</li>
+      <li>Open Korl.exe (More info, then Run anyway if Windows asks)</li>
+      <li>Click Install</li>
+    </ol>
+    <p class="fine">Prefer no install? Get the portable version from the <a href="https://github.com/Miltokusa/korl/releases/latest">release page</a>.</p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap faq">
     <h2>Questions</h2>
-    <details><summary>Will Korl get me banned in online games?</summary><p>No. Korl never opens, reads or modifies game files, game memory or anti-cheat. It only reads the list of running programs (what Task Manager shows) and changes ordinary Windows settings like the power plan.</p></details>
-    <details><summary>How much faster will my games be?</summary><p>It depends on your PC, and Korl won't promise a number it can't measure. Gains come from fewer background apps fighting your game, the CPU not slowing down between frames, and a cleaner system. PC Doctor shows what's actually holding your PC back.</p></details>
-    <details><summary>Is it really free?</summary><p>Yes. No ads, no account, no paid tier. The AI Assistant is optional and uses your own Anthropic API key, which Anthropic bills directly.</p></details>
-    <details><summary>What does Korl send over the internet?</summary><p>By default only an update check, which asks GitHub whether a newer signed version exists. Nothing about your PC is sent unless you turn on Google sync or the AI Assistant, and the AI Assistant can show you the exact last request it sent.</p></details>
-    <details><summary>Can the AI assistant break my PC?</summary><p>It can only use Korl's own actions, the same safety-checked ones behind the buttons in the app. It can't run commands, edit the registry, install software or delete files by path. Anything that changes your PC shows a confirmation written by Korl, and nothing happens until you click Allow.</p></details>
-    <details><summary>Something went wrong. How do I undo it?</summary><p>Open Recovery Center in Korl and click Undo all changes. Every change Korl made goes back to what it was. Uninstalling Korl does the same.</p></details>
+    <details><summary>Will Korl get me banned in online games?</summary><p>No. Korl never opens, reads or modifies game files, game memory or anti-cheat. It only sees which programs are running (what Task Manager shows) and changes ordinary Windows settings like the power plan.</p></details>
+    <details><summary>How much faster will my games be?</summary><p>It depends on your PC, and Korl won't promise a number it can't measure. Gains come from fewer background apps competing with your game, the processor not slowing down between frames, and a cleaner system. PC Doctor shows what's actually holding your PC back.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. No ads, no account, no paid version. The AI Assistant is optional and uses your own Anthropic API key, which Anthropic bills directly.</p></details>
+    <details><summary>Can the AI Assistant break my PC?</summary><p>It can only use Korl's own safety-checked actions, the same ones behind the app's buttons. It can't run commands, edit the registry, install software or delete files by path, and anything that changes your PC waits for you to click Allow.</p></details>
+    <details><summary>Why does Windows warn me when I open it?</summary><p>Windows SmartScreen warns about apps that aren't code-signed and that it hasn't seen many times yet. Check the file's fingerprint against the one on this page, then click More info and Run anyway.</p></details>
+    <details><summary>How do I undo everything?</summary><p>Open Recovery Center in Korl and click Undo all of them. Uninstalling Korl from Windows Settings, Apps does the same and removes the app completely.</p></details>
   </div>
 </section>
+</main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
     <span>Korl is free software for Windows. Not affiliated with Microsoft or any game publisher.</span>
-    <span><a href="https://github.com/Miltokusa/korl">GitHub</a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/Miltokusa/korl/releases">All releases</a></span>
+    <span><a href="https://github.com/Miltokusa/korl">GitHub</a><a href="https://github.com/Miltokusa/korl/releases">All releases</a></span>
   </div>
 </footer>
 </body>
